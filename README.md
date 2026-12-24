@@ -4,13 +4,13 @@ A small status line for [Claude Code](https://claude.com/claude-code) that sits 
 
 ```
 context 13% · Claude 23% 5h 74% wk · GPT 10% 5h 2% wk
-tokens · Claude 17M today 5.5B all time · GPT 2.6M today 404M all time
+tokens 22M today 5.9B all time
 ```
 
 - **context**: how full the current context window is
 - **Claude**: your Claude plan usage for the 5-hour and weekly windows
 - **GPT**: your ChatGPT / Codex plan usage for the 5-hour and weekly windows
-- **tokens**: tokens used today (since midnight) and all time, for each
+- **tokens**: tokens used today (since midnight) and all time, Claude and GPT combined
 
 Labels are soft grey and numbers are lavender. A number turns amber at 60% and red at 85%.
 

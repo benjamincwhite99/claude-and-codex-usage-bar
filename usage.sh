@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Status line: context % · Claude plan usage · GPT (Codex) plan usage
-# Second line: tokens used today and all time, for each
+# Second line: tokens used today and all time, Claude and GPT combined
 now=$(date +%s)
 today=$(date +%F)
 cache="${XDG_CACHE_HOME:-$HOME/.cache}/claude-usage-statusline"
@@ -125,8 +125,8 @@ day= ct= ca= gt= ga=
 if [ -z "$(find "$cache/totals" -newermt "$(fmt $((now - 30)) '+%Y-%m-%d %H:%M:%S')" 2>/dev/null)" ]; then
   nohup bash "$0" --refresh </dev/null >/dev/null 2>&1 &
 fi
-out+=$'\n'"${dim}tokens${rst}"
-out+="$sep${dim}Claude${rst} $(tok "$ct") ${dim}today${rst} $(tok "$ca") ${dim}all time${rst}"
-out+="$sep${dim}GPT${rst} $(tok "$gt") ${dim}today${rst} $(tok "$ga") ${dim}all time${rst}"
+t= a=
+[ -n "$day" ] && t=$((ct + gt)) a=$((ca + ga))
+out+=$'\n'"${dim}tokens${rst} $(tok "$t") ${dim}today${rst} $(tok "$a") ${dim}all time${rst}"
 
 printf '%s' "$out"
