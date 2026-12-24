@@ -3,8 +3,7 @@
 A small status line for [Claude Code](https://claude.com/claude-code) that sits at the bottom of the terminal and looks like it shipped with it:
 
 ```
-context 13% · Claude 23% 5h 74% wk · GPT 10% 5h 2% wk
-tokens 22M today 5.9B all time
+context 13% · Claude 23% 5h 74% wk · GPT 10% 5h 2% wk · tokens 22M today 5.9B all time
 ```
 
 - **context**: how full the current context window is
